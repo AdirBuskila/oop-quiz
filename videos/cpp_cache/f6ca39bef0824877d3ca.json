@@ -1,0 +1,6 @@
+{
+ "status": "OK",
+ "out": "1 2 3 ",
+ "errors": [],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nclass Widget { public:\n    virtual int f() { return 1; }   // 1-st\n};\nclass Gadget : public Widget { public:\n    virtual int f() { return 2; }   // 2-nd\n};\nclass Gizmo : public Widget { public:\n    virtual int f() { return 3; }   // 3-rd\n};\nvoid do_it(Widget* w) {\n    cout << w->f() << \" \";\n}\nint main() {\n    vector<Widget*> widgets;\n    Widget wid;\n    Gadget gad;\n    Gizmo giz;\n    widgets.push_back(&wid);\n    widgets.push_back(&gad);\n    widgets.push_back(&giz);\n    for (int i = 0; i < widgets.size(); i++)\n        do_it(widgets[i]);\n    return 0;\n}"
+}

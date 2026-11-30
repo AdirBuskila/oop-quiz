@@ -26,3 +26,5 @@
 .vt-arr{color:var(--muted);font-size:.8em;line-height:1}
 .vt-ring{position:absolute;left:-6px;right:-6px;top:-6px;bottom:-6px;border-radius:17px;border:5px solid var(--brand);
   box-shadow:0 0 18px rgba(45,212,191,.5)}
+.vt-small .opt{font-size:26px;padding:6px 18px}
+.vt-small .opt code{font-size:24px}

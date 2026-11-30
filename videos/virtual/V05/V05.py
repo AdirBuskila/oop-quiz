@@ -80,7 +80,7 @@ code1 = cx.code("a", SRC1, size=25, tags={L1["Device* p = new Smart;"]: ("בני
 out1 = cx.outstrip("ao", OUT1)
 code2 = cx.code("b", SRC2, size=25, tags={LV2: ("בלי virtual", "bad")})
 out2 = cx.outstrip("bo", OUT2, label="בדרך כלל")
-code_ex = cx.code("e", EX, size=25, tags={E["~My()"]: ("לא וירטואלי", "bad"), E["delete obj;"]: ("~My", "none")})
+code_ex = cx.code("e", EX, size=25, tags={E["~My()"]: ("לא וירטואלי", "bad"), E["delete obj;"]: ("רק ההורס של My", "none")})
 ORDER = """Device* p = new Smart;   // +Dev +Ph +Sm
 delete p;                // -Sm -Ph -Dev"""
 code_idea = cx.code("i", ORDER, numbers=False, size=32)

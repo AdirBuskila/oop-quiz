@@ -75,7 +75,9 @@ assert [r for r in zip(OUT1[0::2], OUT1[1::2])] == [("B::p", "B::q"), ("D::p", "
 # ---------------------------------------------------------------- Q2: 24B-B-Q7 (verified)
 Q2 = BANK["24B-B-Q7"]
 EX2 = exam_src("24B-B-Q7")
-EX2S = EX2.replace("        ", "    ").replace("std::", "")
+EX2S = "\n".join(s for s in EX2.replace("        ", "    ").replace("std::", "").split("\n") if s.strip())
+EX2S = EX2S.replace(" {\npublic:", " { public:").replace(
+    'void do_it(Widget* w) {\n    cout << w->f() << " ";\n}', 'void do_it(Widget* w) { cout << w->f() << " "; }')
 assert cx.run(EX2) == cx.run(EX2S) == "1 2 3"
 TAGS = ["virtual int f() { return 1; }   // 1-st", "virtual int f() { return 2; }   // 2-nd",
         "virtual int f() { return 3; }   // 3-rd"]
@@ -132,8 +134,9 @@ L3 = {k: ln(EX3, k) for k in ("void print() { cout << \"Base::print", "b.print()
 
 # ---------------------------------------------------------------- stage pieces
 code1 = cx.code("a", EX1, size=24)
-code2 = cx.code("b", EX2S, size=21)
-code3 = cx.code("c", EX3, size=22, tags={L3["Derived d;"]: ("+Base +Derived", "ctor"), L3["b.print();"]: ("Base::print", "none")})
+code2 = cx.code("b", EX2S, size=22)
+assert len(EX2S.split("\n")) <= 22, len(EX2S.split("\n"))
+code3 = cx.code("c", EX3, size=22, tags={L3["Derived d;"]: ("בנאי Base, ואז Derived", "ctor"), L3["b.print();"]: ("Base::print", "none")})
 out3 = cx.outstrip("co", ["+Base", "+Derived", "Base::print", "~Derived", "~Base"])
 res2 = vt.table("t2", ["מוחקים <code>virtual</code> ב-", "פלט"], [
     ["1-st", R_FIRST], ["2-nd, 3-rd", R_TWO], ["1-st, 2-nd, 3-rd", R_ALL]], shown=(0,), code_cols=(0, 1), size=26)
@@ -191,12 +194,13 @@ q1 = Scene("q1", "שאלה ראשונה", [
       say=f"{PD2} מוצהר {L['d']} כוכבית, ומצביע על {L['d']}: שתי הגרסאות של {L['d']}.",
       do=hide(f"a-hl{LQ1['pd->']}", "t1-r3") + show(f"a-hl{LQ1['pd2->']}") + cells("t1", 4, 1, 2, 3, 4)),
     P("קוראים את הטבלה שורה אחרי שורה, וזה בדיוק הפלט בתשובה עם עשר השורות.",
-      do=hide(f"a-hl{LQ1['pd2->']}") + show("q1o-ok-c"), hold=0.3),
+      do=hide(f"a-hl{LQ1['pd2->']}", "q1-tw") + show("q1-ow", "q1o-ok-c"), hold=0.3),
     P("והתכנית מתקמפלת, ויש תשובה נכונה. לכן שתי האפשרויות האחרות נפסלות.",
       do=show("q1o-x-a", "q1o-x-b"), hold=0.5),
 ], stage=f'<div class="cx-stack">{code1}</div>',
-   panel=f'<div class="cx-stack">{tbl1}</div>'
-         + f'<div class="qstem"><span class="qid">{Q1["id"]}</span>מה מדפיסה התכנית?</div>' + st.options("q1o", OPTS1)
+   panel=f'<div class="qstem"><span class="qid">{Q1["id"]}</span>מה מדפיסה התכנית?</div>'
+         + f'<div class="swap" style="--swap-h:420px"><div id="q1-tw">{tbl1}</div>'
+         + f'<div id="q1-ow" class="h vt-small">{st.options("q1o", OPTS1)}</div></div>'
          )
 
 q2 = Scene("q2", "שאלה שנייה", [
@@ -246,15 +250,14 @@ q3 = Scene("q3", "שאלה שלישית", [
     P("בסוף <code>main</code>, <code>d</code> יוצא מהתחום ונהרס בסדר ההפוך: הנגזרת, ואחריה האב.",
       say=f"בסוף הפונקציה הראשית, {L['d']} יוצא מהתחום ונהרס בסדר ההפוך: הנגזרת, ואחריה האב.",
       do=hide(f"c-hl{L3['b.print();']}", f"c-hl{L3['void print() { cout << \"Base::print']}") + show("co-o3", "co-o4")),
-    P("ושימו לב: ההורס לא וירטואלי, אבל זה בסדר. מוחקים אובייקט רגיל, לא דרך מצביע לאב.", do=show("q3-c"), hold=0.3),
+    P("ושימו לב: ההורס לא וירטואלי, אבל זה בסדר. מוחקים אובייקט רגיל, לא דרך מצביע לאב.", hold=0.3),
     P("התשובה: בנייה, <code>Base::print</code>, ושני ההורסים.",
       say=f"התשובה: בנייה, הגרסה של {BASE}, ושני ההורסים.", do=show("q3o-ok-d")),
     P("<code>Derived::print</code> שוכחת שאין <code>virtual</code>. הורס אחד בלבד, או שלושה, לא מתאימים לאובייקט אחד.",
       say=f"הגרסה של {DER} שוכחת שאין וירטואליות. הורס אחד בלבד, או שלושה, לא מתאימים לאובייקט אחד.",
       do=show("q3o-x-a", "q3o-x-b", "q3o-x-c"), hold=0.5),
 ], stage=f'<div class="cx-stack">{code3}{out3}</div>',
-   panel=f'<div class="qstem"><span class="qid">{Q3["id"]}</span>מה מדפיסה התכנית?</div>' + st.options("q3o", OPTS3)
-         + st.card("q3-c", "rule", "🔑 אובייקט רגיל נהרס תמיד במלואו: נגזרת ואז אב"))
+   panel=f'<div class="qstem"><span class="qid">{Q3["id"]}</span>מה מדפיסה התכנית?</div>' + f'<div class="vt-small">{st.options("q3o", OPTS3)}</div>')
 
 recap = Scene("recap", "סיכום", [
     P("לסיכום הנושא: לכל קריאה שואלים מה מוצהר, מה אמיתי, והאם הפונקציה וירטואלית במחלקה המוצהרת.", do=show("r-1")),
