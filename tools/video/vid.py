@@ -21,7 +21,7 @@ Run:  PYTHONUTF8=1 python tools/video/vid.py T01 [--check] [--no-render] [--draf
   --stt     Hebrew speech-to-text round trip per chunk -> videos/out/<ID>/stt_report.md (needs faster-whisper)
   --layout  layout lint at every phrase end -> videos/out/<ID>/layout_report.md (needs puppeteer-core + Chrome)
 """
-import asyncio, difflib, hashlib, importlib.util, json, os, pathlib, re, shutil, subprocess, sys, wave
+import asyncio, difflib, hashlib, importlib.util, json, os, pathlib, random, re, shutil, subprocess, sys, time, wave
 
 ENGINE = pathlib.Path(__file__).resolve().parent
 TOOLS = ENGINE.parent
@@ -185,7 +185,10 @@ def tts(text):
     mp3, js = CACHE / f"{h}.mp3", CACHE / f"{h}.json"
     decode = lambda: subprocess.run(["ffmpeg", "-v", "quiet", "-i", str(mp3), "-f", "s16le", "-ac", "1", "-ar", str(SR),
                                      "-"], capture_output=True, check=True).stdout
-    for attempt in range(5):
+    tries = 10
+    for attempt in range(tries):
+        if attempt:               # edge-tts rate-limits when many runners/agents call it at once: back off, with jitter
+            time.sleep(min(60, 2 ** attempt) + random.uniform(0, 3))
         if js.exists() and mp3.exists():
             pcm, bounds = decode(), json.loads(js.read_text(encoding="utf-8"))
             if _complete(text, bounds, pcm):
@@ -197,7 +200,7 @@ def tts(text):
             print(f"tts retry {attempt + 1}: {e}", file=sys.stderr)
             if js.exists():
                 js.unlink()
-    sys.exit(f"TTS failed 5 times for: {text[:80]}…")
+    sys.exit(f"TTS failed {tries} times for: {text[:80]}…")
 
 
 def phrase_starts(says, bounds, dur):
