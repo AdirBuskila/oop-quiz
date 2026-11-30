@@ -1,0 +1,6 @@
+{
+ "status": "OK",
+ "out": "Hello from ~Derived()\nHello from ~My()\n",
+ "errors": [],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nclass My {\npublic:\n    virtual ~My() { cout << \"Hello from ~My()\" << endl; }\n};\nclass Derived : public My {\npublic:\n    ~Derived() { cout << \"Hello from ~Derived()\" << endl; }\n};\nint main() {\n    My* obj = new Derived();\n    delete obj;\n    return 0;\n}"
+}

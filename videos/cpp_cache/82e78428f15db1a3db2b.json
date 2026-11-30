@@ -1,0 +1,6 @@
+{
+ "status": "OK",
+ "out": "231114342",
+ "errors": [],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nclass X {\npublic:\n    X(int i) { n = i;  cout << i; }\n    ~X() { cout << n; }\n    int n;\n};\nint f() {\n    X x1(1);\n    return x1.n;\n}\nX x2(2);\nint main() {\n    X x3(3);\n    cout << f();\n    static X x4(4);\n}"
+}

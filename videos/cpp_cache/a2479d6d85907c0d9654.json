@@ -1,0 +1,6 @@
+{
+ "status": "OK",
+ "out": "B1 B2 D ~D ~B2 ~B1 ",
+ "errors": [],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n#include <iostream>\nusing namespace std;\n\nclass B1 {\npublic:\n    B1() { cout << \"B1 \"; }\n    ~B1() { cout << \"~B1 \"; }\n};\n\nclass B2 {\npublic:\n    B2() { cout << \"B2 \"; }\n    ~B2() { cout << \"~B2 \"; }\n};\n\nclass D : public B1, public B2 {\npublic:\n    D() { cout << \"D \"; }\n    ~D() { cout << \"~D \"; }\n};\n\nint main() {\n    D d;\n    return 0;\n}"
+}

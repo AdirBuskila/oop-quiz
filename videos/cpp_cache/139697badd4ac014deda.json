@@ -1,0 +1,11 @@
+{
+ "status": "CERR",
+ "out": "",
+ "errors": [
+  "8:12: error: conversion function cannot have a return type",
+  "13:12: error: no viable conversion from 'Grade' to 'double'",
+  "15:5: error: no matching function for call to 'show'",
+  "16:11: error: invalid operands to binary expression ('Grade' and 'double')"
+ ],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nstruct Grade {\n    int pts;\n    Grade(int p) : pts(p) {}\n    double operator double() const { return pts / 10.0; }\n};\nvoid show(double x) { cout << x << \" \"; }\nint main() {\n    Grade g(87);\n    double d = g;\n    show(d);\n    show(g);\n    if (g > 8.5) cout << \"pass\";\n}"
+}

@@ -1,0 +1,6 @@
+{
+ "status": "OK",
+ "out": "D E F B A C G ",
+ "errors": [],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nstruct A { A() { cout << \"A \"; } };\nstruct B { B() { cout << \"B \"; } };\nstruct C : public B, public A { C() { cout << \"C \"; } };\nstruct D { D() { cout << \"D \"; } };\nstruct E : public D { E() { cout << \"E \"; } };\nstruct F : public E { F() { cout << \"F \"; } };\nstruct G : public F, public C { G() { cout << \"G \"; } };\n\nint main()\n{\n  G g;\n  return 0;\n}"
+}

@@ -1,0 +1,8 @@
+{
+ "status": "CERR",
+ "out": "",
+ "errors": [
+  "6:13: error: constructor cannot be declared 'virtual'"
+ ],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nstruct T {\n    virtual T() {}\n};\nint main() { }"
+}

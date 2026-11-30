@@ -1,0 +1,8 @@
+{
+ "status": "CERR",
+ "out": "",
+ "errors": [
+  "14:20: error: 'FileLogger::log' is not a member of class 'Logger'"
+ ],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nstruct Logger {\n    virtual void log() { cout << \"L \"; }\n};\nstruct FileLogger : Logger {\n    void log() { cout << \"F \"; }\n};\nint main() {\n    Logger* p = new FileLogger;\n    p->log();\n    p->FileLogger::log();\n}"
+}

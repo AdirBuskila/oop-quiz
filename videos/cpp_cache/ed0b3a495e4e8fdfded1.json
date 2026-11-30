@@ -1,0 +1,8 @@
+{
+ "status": "CERR",
+ "out": "",
+ "errors": [
+  "14:17: error: copy constructor must pass its first argument by reference"
+ ],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nclass Box{\npublic:\n        double width;\n        double length;\n        double height;\n        Box(double w, double l, double h)\n        {\n                width = w; length = l; height = h;\n        }\n        Box(Box b)\n        {\n                width = b.width;\n                length = b.length;\n                height = b.height;\n        }\n        //... Other member functions follow ...\n};\nint main() {\n        Box b1(1.1, 2.2, 3.3);\n        Box b2 = b1;\n        cout << b1.height++;\n        cout << b1.height--;\n        return 0;\n}"
+}

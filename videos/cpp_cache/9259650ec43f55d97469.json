@@ -1,0 +1,8 @@
+{
+ "status": "CERR",
+ "out": "",
+ "errors": [
+  "11:7: error: invalid operands to binary expression ('int' and 'X')"
+ ],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nstruct X {\n    int operator+(int k) const { return k; }\n    int operator+(const X& o) const { return 0; }\n};\nint main() {\n    X x;\n    1 + x;\n}"
+}

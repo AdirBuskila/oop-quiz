@@ -1,0 +1,6 @@
+{
+ "status": "OK",
+ "out": "? Pet ? ",
+ "errors": [],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nstruct Pet {\n    virtual void sound() { cout << \"? \"; }\n    void name()          { cout << \"Pet \"; }\n};\nstruct Cat : Pet {\n    void sound() { cout << \"Meow \"; }\n    void name()  { cout << \"Cat \"; }\n};\nint main() {\n    Pet c;\n    Pet* p = &c;\n    Pet& r = c;\n    p->sound();\n    p->name();\n    r.sound();\n}"
+}

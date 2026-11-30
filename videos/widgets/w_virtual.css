@@ -1,0 +1,28 @@
+/* virtual course widgets (w_virtual.py). Every class is prefixed vt- */
+.vt-tbl{border-collapse:separate;border-spacing:0;background:var(--card2);border:1px solid var(--line);border-radius:14px;
+  overflow:hidden;direction:rtl;line-height:1.35}
+.vt-tbl th,.vt-tbl td{padding:7px 14px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
+.vt-tbl thead th{color:var(--muted);font-weight:600;font-size:.82em}
+.vt-tbl tbody tr:last-child>*{border-bottom:none}
+.vt-tbl td.vt-c{font-family:Consolas,monospace;direction:ltr;color:#fff}
+.vt-tbl .vt-hlc{width:10px;padding:0 0 0 4px;position:relative}
+.vt-hl{display:block;width:10px;height:1.3em;border-radius:5px;background:var(--brand)}
+.vt-tbl .yes{color:var(--ok);font-weight:700}
+.vt-tbl .no{color:var(--bad);font-weight:700}
+.vt-tbl code{font-family:Consolas,monospace;direction:ltr;unicode-bidi:isolate;color:#fff}
+.vt-obj{display:flex;flex-direction:column;align-items:stretch;min-width:200px;border:2px solid var(--line);border-radius:14px;
+  overflow:hidden;background:var(--card);font-size:28px;direction:ltr}
+.vt-otl{font-family:Consolas,monospace;text-align:center;padding:4px 12px;color:var(--muted);border-bottom:1px solid var(--line)}
+.vt-part{font-family:Consolas,monospace;text-align:center;padding:8px 14px;color:#0a0c18;font-weight:700}
+.vt-part.base{background:#7dd3fc}
+.vt-part.derived{background:#c084fc}
+.vt-part.lost{background:transparent;color:var(--muted);border:2px dashed var(--bad);margin:6px;border-radius:8px;font-weight:400}
+.vt-row{display:flex;flex-direction:row;align-items:flex-start;justify-content:center;gap:34px;direction:ltr}
+.vt-chain{display:flex;flex-direction:column;align-items:center;gap:4px;direction:ltr}
+.vt-cls{position:relative;min-width:340px;text-align:center;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 18px}
+.vt-cn{font-family:Consolas,monospace;font-weight:700;color:#fff}
+.vt-cm{font-family:Consolas,monospace;font-size:.8em;color:var(--brand)}
+.vt-none{font-family:"Segoe UI",sans-serif;color:var(--muted);direction:rtl;unicode-bidi:isolate}
+.vt-arr{color:var(--muted);font-size:.8em;line-height:1}
+.vt-ring{position:absolute;left:-6px;right:-6px;top:-6px;bottom:-6px;border-radius:17px;border:5px solid var(--brand);
+  box-shadow:0 0 18px rgba(45,212,191,.5)}

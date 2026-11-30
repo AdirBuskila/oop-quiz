@@ -1,0 +1,9 @@
+{
+ "status": "CERR",
+ "out": "",
+ "errors": [
+  "10:9: error: a type specifier is required for all declarations",
+  "14:15: error: conversion function cannot have a return type"
+ ],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nclass YARD\n{\nprivate:\n        float length;\npublic:\n        yard(float l)\n        {\n                length = l;\n        }\n        float operator float()\n        {\n                return length;\n        }\n        //... Other member functions follow ...\n};\nint main() {}"
+}

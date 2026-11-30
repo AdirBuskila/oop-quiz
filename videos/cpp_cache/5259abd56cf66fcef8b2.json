@@ -1,0 +1,6 @@
+{
+ "status": "OK",
+ "out": "? ? ? Meow ",
+ "errors": [],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nstruct Pet {\n    virtual string sound() { return \"?\"; }\n};\nstruct Cat : Pet {\n    int lives = 9;\n    string sound() { return \"Meow\"; }\n};\nint main() {\n    Cat c;\n    Pet zoo[2] = { Pet(), c };\n    Pet* ptrs[2] = { new Pet, &c };\n    for (int i = 0; i < 2; i++)\n        cout << zoo[i].sound() << \" \";\n    for (int i = 0; i < 2; i++)\n        cout << ptrs[i]->sound() << \" \";\n}"
+}

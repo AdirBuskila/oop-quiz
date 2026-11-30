@@ -1,0 +1,6 @@
+{
+ "status": "OK",
+ "out": "",
+ "errors": [],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nstruct T {\n    T() {}\n    T(const T& o) {}\n};\nvoid keep(const T& r) {\n    T mine = r;\n}\nint main() {}"
+}

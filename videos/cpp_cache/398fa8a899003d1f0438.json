@@ -1,0 +1,6 @@
+{
+ "status": "OK",
+ "out": "",
+ "errors": [],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nclass X {\npublic:\n    X(int) {}\n};\nint main() {\n    X x = 5;\n}"
+}

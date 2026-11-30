@@ -1,0 +1,6 @@
+{
+ "status": "OK",
+ "out": "-6",
+ "errors": [],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nstruct A {\n   int value;\n   A(int x) : value(x) {}\n   int operator+(const A& a) { return -a.value; }\n   int operator+(int x) { return 2 * x; }\n   friend ostream& operator<< (ostream& os, const A& a);\n};\nostream& operator<< (ostream& os, const A& a) { return os << a.value; }\nint operator+(const A& a) {\n   static int counter = 1;\n   return ++counter + a.value;\n}\nint main()\n{\n   A a1(4), a2(-1);\n   cout<<a1 + -3;\n   return 0;\n}"
+}

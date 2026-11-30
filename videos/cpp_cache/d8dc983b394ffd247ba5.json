@@ -1,0 +1,6 @@
+{
+ "status": "OK",
+ "out": "",
+ "errors": [],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nstruct T {\n    virtual int get() const { return 0; }\n};\nint main() { }"
+}

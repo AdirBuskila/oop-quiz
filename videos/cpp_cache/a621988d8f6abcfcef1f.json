@@ -1,0 +1,8 @@
+{
+ "status": "CERR",
+ "out": "",
+ "errors": [
+  "10:5: error: constructor for 'W' must explicitly initialize the base class 'V' which does not have a default constructor"
+ ],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nstruct V {\n    V(int k) { cout << \"V\" << k << \" \"; }\n};\nstruct W : V {\n    W(int k) : V(k + 1) { cout << \"W\" << k << \" \"; }\n    W(int a, int b)     { cout << \"W\" << a + b << \" \"; }\n};\nint main() {\n    W p(3);\n    W q(1, 2);\n}"
+}

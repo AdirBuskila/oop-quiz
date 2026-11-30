@@ -1,0 +1,8 @@
+{
+ "status": "CERR",
+ "out": "",
+ "errors": [
+  "6:5: error: 'virtual' can only appear on non-static member functions"
+ ],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nstruct T {\n    virtual static void s() {}\n};\nint main() { }"
+}

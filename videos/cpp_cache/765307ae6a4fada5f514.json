@@ -1,0 +1,9 @@
+{
+ "status": "CERR",
+ "out": "",
+ "errors": [
+  "6:4: error: overloaded 'operator=' must be a non-static member function",
+  "8:7: error: no viable conversion from 'int' to 'X'"
+ ],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nclass X {};\nX& operator=(X& x, int) { return x; }\nint main() {\n    X x = 5;\n}"
+}

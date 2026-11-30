@@ -1,0 +1,8 @@
+{
+ "status": "CERR",
+ "out": "",
+ "errors": [
+  "11:7: error: invalid operands to binary expression ('X' and 'Y')"
+ ],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nclass X;\nclass Y { public: int operator+(const X& x) { return 1; } };\nclass X {};\nint main() {\n    X x;\n    Y y;\n    x + y;\n}"
+}

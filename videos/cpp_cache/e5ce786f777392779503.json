@@ -1,0 +1,6 @@
+{
+ "status": "OK",
+ "out": "| copy ",
+ "errors": [],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nstruct Clock {\n    int h;\n    Clock(int x) : h(x) {}\n    Clock(const Clock& o) : h(o.h) { cout << \"copy \"; }\n    Clock& operator++() { ++h; return *this; }\n    Clock operator++(int) { Clock old = *this; ++h; return old; }\n};\nint main() {\n    Clock c(1);\n    ++c;\n    cout << \"| \";\n    c++;\n}"
+}

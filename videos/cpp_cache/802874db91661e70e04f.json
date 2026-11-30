@@ -1,0 +1,9 @@
+{
+ "status": "CERR",
+ "out": "",
+ "errors": [
+  "6:23: error: overloaded 'operator+' must be a unary or binary operator (has 3 parameters)",
+  "11:7: error: invalid operands to binary expression ('X' and 'Y')"
+ ],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nclass Y;\nclass X { public: int operator+(const X& p, const Y& q) { return 1; } };\nclass Y {};\nint main() {\n    X x;\n    Y y;\n    x + y;\n}"
+}

@@ -1,0 +1,6 @@
+{
+ "status": "OK",
+ "out": "6",
+ "errors": [],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nstruct Cell {\n    int* v;\n    Cell(int x) : v(new int(x)) {}\n};\nvoid bump(Cell c)  { *c.v += 5; }\nvoid reset(Cell c) { c.v = nullptr; }\nint main() {\n    Cell a(1);\n    bump(a);\n    cout << *a.v;\n}"
+}

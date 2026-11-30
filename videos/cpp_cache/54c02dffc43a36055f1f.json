@@ -1,0 +1,9 @@
+{
+ "status": "CERR",
+ "out": "",
+ "errors": [
+  "11:20: error: 'n' is a private member of 'Frac'",
+  "11:34: error: 'd' is a private member of 'Frac'"
+ ],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nclass Frac {\n    int n, d;\npublic:\n    Frac(int a, int b) : n(a), d(b) {}\n};\nostream& operator<<(ostream& os, const Frac& f) {\n    return os << f.n << \"/\" << f.d;\n}\nint main() {\n    Frac h(1, 2), t(3, 4);\n    cout << h << \" , \" << t;\n}"
+}

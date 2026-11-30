@@ -1,0 +1,8 @@
+{
+ "status": "CERR",
+ "out": "",
+ "errors": [
+  "12:5: error: constructor for 'Box' must explicitly initialize the member 'a' which does not have a default constructor"
+ ],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nstruct L {\n    int v;\n    L(int v) : v(v) { cout << \"L\" << v << \" \"; }\n    ~L() { cout << \"~L\" << v << \" \"; }\n};\nstruct Box {\n    L a;\n    Box() { cout << \"Box \"; }\n    ~Box() { cout << \"~Box \"; }\n};\nint main() {\n    Box x;\n    cout << \"| \";\n}"
+}

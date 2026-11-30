@@ -1,0 +1,6 @@
+{
+ "status": "OK",
+ "out": "",
+ "errors": [],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nclass Y;\nclass X { public: int operator+(const Y& y) { return 1; } };\nclass Y {};\nint main() {\n    X x;\n    Y y;\n    x + y;\n}"
+}

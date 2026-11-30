@@ -1,0 +1,6 @@
+{
+ "status": "OK",
+ "out": "9 4 ",
+ "errors": [],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nclass Number {\nprivate:\n   int value;\npublic:\n   Number(int v = 0) : value(v) {}\n   Number& operator+=(const Number& other) { value += other.value; return *this; }\n   Number& operator++() { ++value; return *this; }\n   Number operator++(int) { Number temp = *this; value++; return temp; }\n   void print() const { cout << value << \" \"; }\n};\nint main() {\n   Number a(5), b(3);\n   ++a += b++;\n   a.print();\n   b.print();\n   return 0;\n}"
+}

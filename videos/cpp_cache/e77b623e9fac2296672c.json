@@ -1,0 +1,6 @@
+{
+ "status": "OK",
+ "out": "1 100",
+ "errors": [],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nstruct Item {\n    int price;\n    Item() { price = cost(); }\n    virtual int cost() { return 1; }\n    virtual ~Item() {}\n};\nstruct Gem : Item {\n    int cost() { return 100; }\n};\nint main() {\n    Gem g;\n    cout << g.price << \" \" << g.cost();\n}"
+}

@@ -1,0 +1,8 @@
+{
+ "status": "CERR",
+ "out": "",
+ "errors": [
+  "15:5: error: no matching function for call to 'show'"
+ ],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nstruct Grade {\n    int pts;\n    Grade(int p) : pts(p) {}\n    explicit operator double() const { return pts / 10.0; }\n};\nvoid show(double x) { cout << x << \" \"; }\nint main() {\n    Grade g(87);\n    double d = double(g);\n    show(d);\n    show(g);\n    if (double(g) > 8.5) cout << \"pass\";\n}"
+}

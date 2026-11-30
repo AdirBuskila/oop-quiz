@@ -1,0 +1,6 @@
+{
+ "status": "OK",
+ "out": "1",
+ "errors": [],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nstruct Cell {\n    int* v;\n    Cell(int x) : v(new int(x)) {}\n};\nint main() {\n    Cell a(3);\n    Cell b = a;\n    cout << (a.v == b.v);\n}"
+}

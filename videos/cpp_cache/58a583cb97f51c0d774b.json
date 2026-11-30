@@ -1,0 +1,6 @@
+{
+ "status": "OK",
+ "out": "10  C.f  A.g ",
+ "errors": [],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nclass A {\npublic:\n    int a;\n    A() { a = 0; }\n    A(int i) { a = i; }\n    virtual void f() const { cout << \" A.f \"; }\n    void g() const { cout << \" A.g \"; }\n};\nclass B : public A{\npublic:\n    B(int i) : A(i) {}\n};\nclass C : public A{\npublic:\n    void f() const { cout << \" C.f \"; }\n    void g() const { cout << \" C.g \"; }\n};\nvoid t(A* p){\n    p->f();\n    p->g();\n}\nint main(){\n    B b(10);\n    C c;\n    cout << b.a + c.a << \" \";\n    t(&c);\n    return 0;\n}"
+}

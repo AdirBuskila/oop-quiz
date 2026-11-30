@@ -1,0 +1,6 @@
+{
+ "status": "EXIT 3221225725",
+ "out": "",
+ "errors": [],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nclass Record {\npublic:\n    Record() {}\n    virtual ~Record() {};\n    Record(const Record& that)\n    {\n        *this = that;\n    }\n    Record operator = (const Record& that)\n    {\n        return *this;\n    }\n    //...\nprivate:\n    char name[100];\n    long id;\n};\nint main()\n{\n    Record r1;\n    Record r2 = r1;\n    Record r3;\n    r3 = r2 = r1;\n}"
+}

@@ -1,0 +1,6 @@
+{
+ "status": "OK",
+ "out": "8 0 4 8 4 0 8 ",
+ "errors": [],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nclass X {\npublic:\n     X(int i = 0) : nx(i) { cout << nx << \" \"; }\n     virtual ~X() { cout << nx << \" \"; }\n     int nx;\n     virtual void f() { cout << nx << \" \"; }\n};\nclass Y : public X {\npublic:\n     Y(int i=0, int j=0) : ny(i), X(j) { cout << ny << \" \"; }\n     ~Y() { cout << ny << \" \"; }\n     int ny;\n     X Xy;\n     void f() { X::f();   cout << nx << Xy.nx; }\n};\nint main() {\n     Y y1(4, 8);\n     y1.X::f();\n}"
+}

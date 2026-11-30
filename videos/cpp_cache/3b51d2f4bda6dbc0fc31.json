@@ -1,0 +1,10 @@
+{
+ "status": "CERR",
+ "out": "",
+ "errors": [
+  "14:14: error: array type 'char[100]' is not assignable",
+  "24:12: error: no matching constructor for initialization of 'Record'",
+  "26:12: error: no matching constructor for initialization of 'Record'"
+ ],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nclass Record {\npublic:\n    virtual ~Record() {};\n    Record(const Record& that)\n    {\n        *this = that;\n    }\n    Record operator = (const Record& that)\n    {\n        name = that.name;\n        return *this;\n    }\n    //...\nprivate:\n    char name[100];\n    long id;\n};\nint main()\n{\n    Record r1;\n    Record r2 = r1;\n    Record r3;\n    r3 = r2 = r1;\n}"
+}

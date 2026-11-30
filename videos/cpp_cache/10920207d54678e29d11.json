@@ -1,0 +1,6 @@
+{
+ "status": "OK",
+ "out": "",
+ "errors": [],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nstruct X {\n    int operator+(int k) const { return k; }\n    int operator+(const X& o) const { return 0; }\n};\nint operator+(int k, const X& x) { return k; }\nint main() {\n    X x;\n    1 + x;\n}"
+}

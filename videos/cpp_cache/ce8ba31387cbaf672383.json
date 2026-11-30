@@ -1,0 +1,6 @@
+{
+ "status": "OK",
+ "out": "b m bc mc ba ma da ",
+ "errors": [],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nstruct B {\n    B()                    { cout << \"b \"; }\n    B(const B&)            { cout << \"bc \"; }\n    B& operator=(const B&) { cout << \"ba \"; return *this; }\n};\nstruct M {\n    M()                    { cout << \"m \"; }\n    M(const M&)            { cout << \"mc \"; }\n    M& operator=(const M&) { cout << \"ma \"; return *this; }\n};\nstruct D : B {\n    M m;\n    D() {}\n    D& operator=(const D& o) { B::operator=(o); m = o.m; cout << \"da \"; return *this; }\n};\nint main() {\n    D x;\n    D y = x;\n    y = x;\n}"
+}

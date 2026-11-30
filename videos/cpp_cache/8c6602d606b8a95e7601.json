@@ -1,0 +1,6 @@
+{
+ "status": "OK",
+ "out": "+g main +loc +st -loc +in -in +loc -loc end -st -g ",
+ "errors": [],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nstruct W {\n    const char* s;\n    W(const char* s) : s(s) { cout << \"+\" << s << \" \"; }\n    ~W() { cout << \"-\" << s << \" \"; }\n};\nW g(\"g\");\nvoid f() {\n    W loc(\"loc\");\n    static W st(\"st\");\n}\nint main() {\n    cout << \"main \";\n    f();\n    {\n        W in(\"in\");\n    }\n    f();\n    cout << \"end \";\n}"
+}

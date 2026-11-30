@@ -1,0 +1,6 @@
+{
+ "status": "OK",
+ "out": "Ac Bi Bi ",
+ "errors": [],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nstruct A {\n    virtual void f(char c) { cout << \"Ac \"; }\n    virtual void f(int i)  { cout << \"Ai \"; }\n};\nstruct B : A {\n    void f(int i) { cout << \"Bi \"; }\n};\nint main() {\n    B b;\n    A* p = &b;\n    p->f('x');\n    p->f(7);\n    b.f('x');\n}"
+}

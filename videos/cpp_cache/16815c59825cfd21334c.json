@@ -1,0 +1,8 @@
+{
+ "status": "CERR",
+ "out": "",
+ "errors": [
+  "13:11: error: calling a private constructor of class 'A'"
+ ],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nclass A {\npublic:\n    A() {}\nprivate:\n    A(const A&);\n};\nint main() {\n    A a;\n    A b = a;\n}"
+}

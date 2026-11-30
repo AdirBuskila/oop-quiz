@@ -1,0 +1,8 @@
+{
+ "status": "CERR",
+ "out": "",
+ "errors": [
+  "16:1: error: 'main' must return 'int'"
+ ],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nclass A\n{\n        int n;\npublic:\n        A(int _n) {\n                n = _n;\n        }\n        A(const A& a) {\n                n = a.n;\n        }\n};\nvoid main()\n{\n        A a1(10);\n        A a2(a1);\n        A a3 = a1;\n}"
+}

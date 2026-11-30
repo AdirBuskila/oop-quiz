@@ -1,0 +1,8 @@
+{
+ "status": "CERR",
+ "out": "",
+ "errors": [
+  "10:7: error: no matching constructor for initialization of 'T'"
+ ],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nstruct T {\n    T() {}\n    T(T& o) {}\n};\nvoid keep(const T& r) {\n    T mine = r;\n}\nint main() {}"
+}

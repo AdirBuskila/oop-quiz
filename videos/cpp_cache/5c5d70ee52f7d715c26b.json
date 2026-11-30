@@ -1,0 +1,6 @@
+{
+ "status": "OK",
+ "out": "1",
+ "errors": [],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nstruct Buf {\n    static int live;\n    int* p;\n    Buf(int v) : p(new int(v)) { live++; }\n    Buf(const Buf& o) : p(new int(*o.p)) { live++; }\n    Buf& operator=(const Buf& o) {\n        if (this != &o) { p = new int(*o.p); live++; }\n        return *this;\n    }\n    ~Buf() { delete p; live--; }\n};\nint Buf::live = 0;\nint main() {\n    {\n        Buf a(1), b(2);\n        a = b;\n    }\n    cout << Buf::live;\n}"
+}

@@ -1,0 +1,8 @@
+{
+ "status": "CERR",
+ "out": "",
+ "errors": [
+  "8:39: error: cannot assign to non-static data member within const member function 'operator+'"
+ ],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nstruct N {\n    int v;\n    N(int x) : v(x) {}\n    N operator+(const N& o) const { v += o.v; return *this; }\n    N& operator+=(const N& o) { v += o.v; return *this; }\n};\nint main() {\n    N a(5), b(2);\n    N c = a + b;\n    cout << a.v << \" \" << c.v << \" \";\n    a += b;\n    cout << a.v;\n}"
+}

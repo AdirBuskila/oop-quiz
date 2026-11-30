@@ -1,0 +1,6 @@
+{
+ "status": "OK",
+ "out": "1/2 , 3/4",
+ "errors": [],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nclass Frac {\n    int n, d;\npublic:\n    Frac(int a, int b) : n(a), d(b) {}\n    friend ostream& operator<<(ostream& os, const Frac& f);\n};\nostream& operator<<(ostream& os, const Frac& f) {\n    return os << f.n << \"/\" << f.d;\n}\nint main() {\n    Frac h(1, 2), t(3, 4);\n    operator<<(operator<<(operator<<(cout, h), \" , \"), t);\n}"
+}

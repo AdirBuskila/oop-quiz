@@ -1,0 +1,8 @@
+{
+ "status": "CERR",
+ "out": "",
+ "errors": [
+  "15:17: error: invalid operands to binary expression ('int' and 'Score')"
+ ],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nclass Score {\n    int pts;\npublic:\n    Score(int p) : pts(p) {}\n    int get() const { return pts; }\n    Score operator+(int k) const { return Score(pts + k); }\n};\nint main() {\n    Score s(10);\n    Score a = s + 5;\n    Score b = 2 + s;\n}"
+}

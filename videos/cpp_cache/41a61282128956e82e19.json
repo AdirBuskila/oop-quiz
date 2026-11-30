@@ -1,0 +1,6 @@
+{
+ "status": "OK",
+ "out": "b c d D dtor; C dtor; B dtor; ",
+ "errors": [],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nclass B {\npublic:\n    B() { cout << \"b \"; }\n    ~B() { cout << \"B dtor; \";}\n};\n\nclass C:public B{\npublic:\n    C() { cout << \"c \"; }\n    ~C() { cout << \"C dtor; \"; }\n};\n\nclass D :public C {\npublic:\n    D() { cout << \"d \"; }\n    ~D() { cout << \"D dtor; \"; }\n};\n\nint main(){\n    D d;\n    return 0;\n}"
+}

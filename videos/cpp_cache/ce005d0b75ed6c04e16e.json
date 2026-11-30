@@ -1,0 +1,6 @@
+{
+ "status": "OK",
+ "out": "Animal Puppy Puppy ",
+ "errors": [],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nstruct Animal { virtual void hi() { cout << \"Animal \"; } };\nstruct Dog : Animal { };\nstruct Puppy : Dog { void hi() { cout << \"Puppy \"; } };\nint main() {\n    Animal* a = new Dog;\n    Animal* b = new Puppy;\n    Dog* c = new Puppy;\n    a->hi();\n    b->hi();\n    c->hi();\n}"
+}

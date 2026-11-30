@@ -1,0 +1,6 @@
+{
+ "status": "OK",
+ "out": "X Y | ~Y ~X ",
+ "errors": [],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nstruct X { X() { cout << \"X \"; }  ~X() { cout << \"~X \"; } };\nstruct Y : X { Y() { cout << \"Y \"; }  ~Y() { cout << \"~Y \"; } };\nstruct Z : Y { Z() { cout << \"Z \"; }  ~Z() { cout << \"~Z \"; } };\nint main() { Y y; cout << \"| \"; }"
+}

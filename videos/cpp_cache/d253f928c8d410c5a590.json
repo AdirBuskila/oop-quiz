@@ -1,0 +1,6 @@
+{
+ "status": "EXIT 3221226356",
+ "out": "",
+ "errors": [],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n#include <iostream>\nusing namespace std;\nclass X {\npublic:\n    X(int i = 0) { p = new(int);\n                   *p = i;\n    }\n    ~X() { delete p; }\n    int* p;\n};\n\nint main() {\n    X x1(1);\n    X x2(2);\n    x2 = x1;\n}"
+}

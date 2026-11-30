@@ -1,0 +1,6 @@
+{
+ "status": "OK",
+ "out": "2651473",
+ "errors": [],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nclass A {\npublic:\n    A(int i) { this->i = i; }\n    ~A() { cout << i; }\nprivate:\n    int i;\n};\n\nvoid f() {\n    static A a1(1);\n    A a2(2);\n}\nA a3(3);\nA a7(7);\n\nint main()\n{\n    static A a4(4);\n    A a5(5);\n    f();\n    A a6(6);\n    return 0;\n}"
+}

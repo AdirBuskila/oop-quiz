@@ -1,0 +1,6 @@
+{
+ "status": "OK",
+ "out": "5 7 7",
+ "errors": [],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nstruct N {\n    int v;\n    N(int x) : v(x) {}\n    N operator+(const N& o) const { return N(v + o.v); }\n    N& operator+=(const N& o) { v += o.v; return *this; }\n};\nint main() {\n    N a(5), b(2);\n    N c = a + b;\n    cout << a.v << \" \" << c.v << \" \";\n    a += b;\n    cout << a.v;\n}"
+}

@@ -1,0 +1,8 @@
+{
+ "status": "CERR",
+ "out": "",
+ "errors": [
+  "11:6: error: cannot increment value of type 'T'"
+ ],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nstruct T {\n    int n = 0;\n    T& operator++() { ++n; return *this; }\n};\nint main() {\n    T t;\n    t++;\n}"
+}

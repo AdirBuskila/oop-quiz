@@ -1,0 +1,8 @@
+{
+ "status": "CERR",
+ "out": "",
+ "errors": [
+  "12:12: error: no viable conversion from 'const Grade' to 'double'"
+ ],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nstruct Grade {\n    int pts;\n    Grade(int p) : pts(p) {}\n    operator double() { return pts / 10.0; }\n};\nint main() {\n    const Grade top(100);\n    double t = top;\n}"
+}

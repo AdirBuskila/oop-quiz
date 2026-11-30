@@ -1,0 +1,6 @@
+{
+ "status": "OK",
+ "out": "N3 N1 N2 T ",
+ "errors": [],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nstruct N {\n    int v;\n    N(int v) : v(v) { cout << \"N\" << v << \" \"; }\n};\nstruct T {\n    N c;\n    N a;\n    N b;\n    T() : a(1), b(2), c(3) { cout << \"T \"; }\n};\nint main() {\n    T t;\n}"
+}

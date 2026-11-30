@@ -1,0 +1,6 @@
+{
+ "status": "OK",
+ "out": "ABBA",
+ "errors": [],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nclass A {\npublic:\n   virtual void show() { cout << \"A\"; }\n};\nclass B : public A {\npublic:\n   void show() { cout << \"B\"; }\n};\nint main() {\n   A b;\n   B d;\n   A *ptr = &d;\n   b.show();\n   ptr->show();\n   d.show();\n   ptr = &b;\n   ptr->show();\n   return 0;\n}"
+}

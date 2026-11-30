@@ -1,0 +1,6 @@
+{
+ "status": "OK",
+ "out": "+4 +7 -7 +4 -4 -4 ",
+ "errors": [],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nstruct Deep {\n    int* p;\n    Deep(int v) : p(new int(v)) { cout << \"+\" << v << \" \"; }\n    Deep(const Deep& o) : p(new int(*o.p)) { cout << \"+\" << *p << \" \"; }\n    Deep& operator=(const Deep& o) {\n        if (this != &o) {\n            cout << \"-\" << *p << \" \";  delete p;\n            p = new int(*o.p);  cout << \"+\" << *p << \" \";\n        }\n        return *this;\n    }\n    ~Deep() { cout << \"-\" << *p << \" \";  delete p; }\n};\nint main() {\n    Deep a(4);\n    Deep b(7);\n    b = a;\n    b = b;\n}"
+}

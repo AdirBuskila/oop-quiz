@@ -1,0 +1,6 @@
+{
+ "status": "OK",
+ "out": "-4 3",
+ "errors": [],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nstruct N {\n    int v;\n    N(int x) : v(x) {}\n    N operator-() const { return N(-v); }\n    int operator-(const N& o) const { return v - o.v; }\n};\nint main() {\n    N a(4), b(1);\n    N m = -a;\n    int d = a - b;\n    cout << m.v << \" \" << d;\n}"
+}

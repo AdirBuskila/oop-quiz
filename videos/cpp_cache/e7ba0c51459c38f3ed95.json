@@ -1,0 +1,6 @@
+{
+ "status": "OK",
+ "out": "",
+ "errors": [],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nstruct T {\n    int n = 0;\n    T& operator++(int) { T old = *this; ++n; return old; }\n};\nint main() {\n    T t;\n    t++;\n}"
+}

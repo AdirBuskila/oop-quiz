@@ -1,0 +1,8 @@
+{
+ "status": "CERR",
+ "out": "",
+ "errors": [
+  "7:7: error: 'operator++' cannot be the name of a variable or data member"
+ ],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nstruct T {\n    int n = 0;\n    T operator ++;\n};\nint main() {\n    T t;\n    t;\n}"
+}

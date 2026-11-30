@@ -1,0 +1,6 @@
+{
+ "status": "OK",
+ "out": "B::p\nB::q\nD::p\nD::q\nB::p\nB::q\nD::p\nB::q\nD::p\nD::q\n",
+ "errors": [],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nclass B{\npublic:\n     B();\n     virtual void p() const;\n     void q() const;\n};\nB::B() {}\nvoid B::p() const{\n     cout << \"B::p\\n\";\n}\nvoid B::q() const{\n     cout << \"B::q\\n\";\n}\n\nclass D : public B{\npublic:\n     D();\n     virtual void p() const;\n     void q() const;\n};\nD::D(){\n}\nvoid D::p() const{\n     cout << \"D::p\\n\";\n}\nvoid D::q() const{\n     cout << \"D::q\\n\";\n}\nint main(){\n     B b;\n     D d;\n     B* pb = new B;\n     B* pd = new D;\n     D* pd2 = new D;\n     b.p(); b.q();\n     d.p(); d.q();\n     pb->p(); pb->q();\n     pd->p(); pd->q();\n     pd2->p(); pd2->q();\n     return 0;\n}"
+}

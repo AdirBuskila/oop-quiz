@@ -1,0 +1,6 @@
+{
+ "status": "OK",
+ "out": "23 23 | 23 0",
+ "errors": [],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nstruct Clock {\n    int h;\n    Clock(int x) : h(x) {}\n    Clock& operator++() {\n        h = (h + 1) % 24;\n        return *this;\n    }\n    Clock operator++(int) {\n        Clock old = *this;\n        h = (h + 1) % 24;\n        return old;\n    }\n};\nint main() {\n    Clock c(22);\n    Clock p = c.operator++();\n    cout << p.h << \" \" << c.h << \" | \";\n    Clock q = c.operator++(0);\n    cout << q.h << \" \" << c.h;\n}"
+}

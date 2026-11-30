@@ -1,0 +1,6 @@
+{
+ "status": "OK",
+ "out": "9 9",
+ "errors": [],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nclass B { public: int n = 7; };\nclass A {\npublic:\n    int n;\n    A(const B& b) : n(b.n) {}\n    operator B() const { B b; b.n = n; return b; }\n};\nint main() {\n    B b;\n    A a = b;\n    a.n = 9;\n    B c = a;\n    cout << a.n << \" \" << c.n;\n}"
+}

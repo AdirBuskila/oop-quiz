@@ -1,0 +1,6 @@
+{
+ "status": "OK",
+ "out": "K S R D ~D ~R ~S ~K ",
+ "errors": [],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nstruct K { K() { cout << \"K \"; }  ~K() { cout << \"~K \"; } };\nstruct S { S() { cout << \"S \"; }  ~S() { cout << \"~S \"; } };\nstruct R { R() { cout << \"R \"; }  ~R() { cout << \"~R \"; } };\nstruct D : K {\n    S s;\n    R r;\n    D()  { cout << \"D \"; }\n    ~D() { cout << \"~D \"; }\n};\nint main() {\n    D d;\n}"
+}

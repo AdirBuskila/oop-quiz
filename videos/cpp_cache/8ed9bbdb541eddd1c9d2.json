@@ -1,0 +1,6 @@
+{
+ "status": "OK",
+ "out": "b=c a=b 3",
+ "errors": [],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nstruct W {\n    char id;\n    int v;\n    W(char i, int x) : id(i), v(x) {}\n    W& operator=(const W& o) {\n        cout << id << \"=\" << o.id << \" \";\n        v = o.v;\n        return *this;\n    }\n};\nint main() {\n    W a('a', 1), b('b', 2), c('c', 3);\n    a = b = c;\n    cout << a.v;\n}"
+}

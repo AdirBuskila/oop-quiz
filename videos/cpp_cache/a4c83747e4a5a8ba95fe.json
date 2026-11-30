@@ -1,0 +1,8 @@
+{
+ "status": "CERR",
+ "out": "",
+ "errors": [
+  "15:12: error: cannot initialize a parameter of type 'int' with an lvalue of type 'const char[5]'"
+ ],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nstruct Pet {\n    void play(int n)    { cout << \"int \"; }\n    void play(string s) { cout << \"string \"; }\n};\nstruct Cat : Pet {\n    void play(int n) { cout << \"Cat \"; }\n};\nint main() {\n    Cat c;\n    c.play(2);\n    c.play(\"ball\");\n}"
+}

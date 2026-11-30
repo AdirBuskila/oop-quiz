@@ -1,0 +1,8 @@
+{
+ "status": "CERR",
+ "out": "",
+ "errors": [
+  "13:7: error: 'operator=' is a private member of 'A'"
+ ],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nclass A {\npublic:\n    A() {}\nprivate:\n    A& operator=(const A&);\n};\nint main() {\n    A a, b;\n    b = a;\n}"
+}

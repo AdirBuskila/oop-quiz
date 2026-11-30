@@ -1,0 +1,6 @@
+{
+ "status": "OK",
+ "out": "Cat Cat ",
+ "errors": [],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nstruct Pet {\n    virtual void eat(const string& food) { cout << \"Pet \"; }\n};\nstruct Cat : Pet {\n    void eat(const string& food) override { cout << \"Cat \"; }\n};\nint main() {\n    Cat c;\n    Pet* p = &c;\n    p->eat(\"fish\");\n    c.eat(\"fish\");\n}"
+}

@@ -1,0 +1,6 @@
+{
+ "status": "OK",
+ "out": "R T R Tc Cc ",
+ "errors": [],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nstruct R {\n    R()                    { cout << \"R \"; }\n    R(const R&)            { cout << \"Rc \"; }\n    R& operator=(const R&) { cout << \"Ra \"; return *this; }\n};\nstruct T {\n    T()                    { cout << \"T \"; }\n    T(const T&)            { cout << \"Tc \"; }\n    T& operator=(const T&) { cout << \"Ta \"; return *this; }\n};\nstruct Car : R {\n    T t;\n    Car() {}\n    Car(const Car& o) : t(o.t) { cout << \"Cc \"; }\n};\nint main() {\n    Car a;\n    Car b = a;\n}"
+}

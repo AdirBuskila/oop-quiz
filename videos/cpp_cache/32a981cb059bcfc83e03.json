@@ -1,0 +1,8 @@
+{
+ "status": "CERR",
+ "out": "",
+ "errors": [
+  "9:27: error: non-virtual member function marked 'override' hides virtual member function"
+ ],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nstruct Pet {\n    virtual void eat(const string& food) { cout << \"Pet \"; }\n};\nstruct Cat : Pet {\n    void eat(string food) override { cout << \"Cat \"; }\n};\nint main() {\n    Cat c;\n    Pet* p = &c;\n    p->eat(\"fish\");\n    c.eat(\"fish\");\n}"
+}

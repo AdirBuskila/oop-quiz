@@ -1,0 +1,6 @@
+{
+ "status": "EXIT 3221226356",
+ "out": "",
+ "errors": [],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nstruct Device {\n    Device()          { cout << \"+Dev \"; }\n    ~Device()         { cout << \"-Dev \"; }\n};\nstruct Phone : Device {\n    Phone()  { cout << \"+Ph \"; }\n    virtual ~Phone() { cout << \"-Ph \"; }\n};\nstruct Smart : Phone {\n    Smart()  { cout << \"+Sm \"; }\n    ~Smart() { cout << \"-Sm \"; }\n};\nint main() {\n    Device* p = new Smart;\n    delete p;\n}"
+}

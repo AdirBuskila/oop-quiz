@@ -1,0 +1,6 @@
+{
+ "status": "OK",
+ "out": "~Tri ~Poly ~Shape ",
+ "errors": [],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nstruct Shape {\n    virtual ~Shape() { cout << \"~Shape \"; }\n};\nstruct Poly : Shape {\n    ~Poly() { cout << \"~Poly \"; }\n};\nstruct Tri : Poly {\n    ~Tri() { cout << \"~Tri \"; }\n};\nint main() {\n    Poly* p = new Tri;\n    delete p;\n}"
+}

@@ -1,0 +1,6 @@
+{
+ "status": "OK",
+ "out": "0",
+ "errors": [],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nstruct Ticket {\n    static int n;\n    Ticket() {}\n    Ticket(const Ticket&) { n++; }\n};\nint Ticket::n = 0;\nTicket pick(Ticket& t) { return t; }\nvoid stamp(Ticket t) {}\nvoid scan(const Ticket* p) {}\nint main() {\n    Ticket a;\n    cout << Ticket::n;\n}"
+}

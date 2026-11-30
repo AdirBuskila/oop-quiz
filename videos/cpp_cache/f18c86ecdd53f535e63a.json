@@ -1,0 +1,6 @@
+{
+ "status": "OK",
+ "out": "BBB",
+ "errors": [],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nclass A {\npublic:\n   virtual void f() {\n      cout << \"A\";\n   }\n};\n\nclass B : public A {\npublic:\n   void f() {\n      cout << \"B\";\n   }\n};\n\nvoid g(A& x) {\n   x.f();\n}\n\nint main() {\n   A *x = new B;\n   B *y = new B;\n   B z;\n   g(*x);\n   g(*y);\n   g(z);\n   return 0;\n}"
+}

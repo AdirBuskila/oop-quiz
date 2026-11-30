@@ -1,0 +1,6 @@
+{
+ "status": "OK",
+ "out": "V4 W3 V1 W3 ",
+ "errors": [],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nstruct V {\n    V(int k) { cout << \"V\" << k << \" \"; }\n};\nstruct W : V {\n    W(int k) : V(k + 1) { cout << \"W\" << k << \" \"; }\n    W(int a, int b) : V(a) { cout << \"W\" << a + b << \" \"; }\n};\nint main() {\n    W p(3);\n    W q(1, 2);\n}"
+}

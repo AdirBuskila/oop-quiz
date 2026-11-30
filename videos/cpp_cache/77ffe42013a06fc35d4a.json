@@ -1,0 +1,6 @@
+{
+ "status": "EXIT 3221225725",
+ "out": "",
+ "errors": [],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n#include <sstream>\nclass Frac {\n    int n, d;\npublic:\n    Frac(int a = 0, int b = 1) : n(a), d(b) {}\n    friend istream& operator>>(istream& is, const Frac& f);\n    friend ostream& operator<<(ostream& os, const Frac& f);\n};\nistream& operator>>(istream& is, const Frac& f) {\n    char slash;\n    return is >> f.n >> slash >> f.d;\n}\nostream& operator<<(ostream& os, const Frac& f) {\n    return os << f.n << \"/\" << f.d;\n}\nint main() {\n    istringstream in(\"5/8\");\n    Frac f;\n    in >> f;\n    cout << f;\n}"
+}

@@ -1,0 +1,6 @@
+{
+ "status": "OK",
+ "out": "A empty B int  A int  destroy A destroy B destroy A",
+ "errors": [],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n#include <iostream>\nclass A {\npublic:\n    A(int) {std::cout << \" A int \";}\n    A() {std::cout << \"A empty \";}\n    virtual ~A() {std::cout << \" destroy A\";}\n};\nclass B : public A{\npublic:\n    B(int):A() {std::cout << \"B int \";}\n    B() {std::cout << \"B empty \";}\n    virtual ~B() {std::cout << \" destroy B\";}\n};\nB b(3);\nint main() { A a(3); }"
+}

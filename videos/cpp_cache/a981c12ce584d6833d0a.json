@@ -1,0 +1,6 @@
+{
+ "status": "OK",
+ "out": "15 12",
+ "errors": [],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nclass Score {\n    int pts;\npublic:\n    Score(int p) : pts(p) {}\n    int get() const { return pts; }\n    Score operator+(int k) const { return Score(pts + k); }\n};\nScore operator+(int k, const Score& s) { return Score(k + s.get()); }\nint main() {\n    Score s(10);\n    cout << (s + 5).get() << \" \";\n    cout << (2 + s).get();\n}"
+}

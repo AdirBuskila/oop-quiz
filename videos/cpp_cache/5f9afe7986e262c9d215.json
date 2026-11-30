@@ -1,0 +1,6 @@
+{
+ "status": "OK",
+ "out": "",
+ "errors": [],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nclass YARD\n{\nprivate:\n        float length;\npublic:\n        YARD(float l)\n        {\n                length = l;\n        }\n        operator float()\n        {\n                return length;\n        }\n        //... Other member functions follow ...\n};\nint main() {\n    YARD y(2.5f);\n    float f = y;\n}"
+}

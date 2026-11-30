@@ -1,0 +1,9 @@
+{
+ "status": "CERR",
+ "out": "",
+ "errors": [
+  "14:11: error: calling a private constructor of class 'A'",
+  "15:7: error: 'operator=' is a private member of 'A'"
+ ],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nclass A {\npublic:\n    A() {}\nprivate:\n    A(const A&);\n    A& operator=(const A&);\n};\nint main() {\n    A a, b;\n    A c = a;\n    b = a;\n}"
+}

@@ -1,0 +1,8 @@
+{
+ "status": "CERR",
+ "out": "",
+ "errors": [
+  "11:11: error: no viable conversion from 'int' to 'Meter'"
+ ],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nstruct Meter {\n    int cm;\n    explicit Meter(int c) : cm(c) { cout << \"M\" << c << \" \"; }\n};\nMeter half(const Meter& m) { return Meter(m.cm / 2); }\nint main() {\n    Meter a = 150;\n    a = Meter(80);\n    Meter b = half(a);\n    cout << b.cm;\n}"
+}

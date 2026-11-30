@@ -1,0 +1,6 @@
+{
+ "status": "OK",
+ "out": "",
+ "errors": [],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nclass A {\npublic:\n    A() {}\nprivate:\n    A& operator=(const A&);\n};\nint main() {\n    A a;\n    A b = a;\n}"
+}

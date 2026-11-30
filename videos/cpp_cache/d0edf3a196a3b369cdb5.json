@@ -1,0 +1,6 @@
+{
+ "status": "OK",
+ "out": "N N take C take ",
+ "errors": [],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nstruct D {\n    D()         { cout << \"N \"; }\n    D(const D&) { cout << \"C \"; }\n};\nvoid take(D d) { cout << \"take \"; }\nD fresh()       { return D(); }\nint main() {\n    D b = fresh();\n    take(D());\n    take(b);\n}"
+}

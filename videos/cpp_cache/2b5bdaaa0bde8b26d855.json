@@ -1,0 +1,8 @@
+{
+ "status": "CERR",
+ "out": "",
+ "errors": [
+  "7:7: error: no viable conversion from 'int' to 'X'"
+ ],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nclass X {};\nint main() {\n    X x = 5;\n}"
+}

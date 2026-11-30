@@ -1,0 +1,19 @@
+/* ctor_order widgets (w_ctor_order.py). Every class is prefixed co- */
+.co-layers{display:flex;flex-direction:column;gap:12px;direction:rtl}
+.co-row{position:relative;display:flex;align-items:center;gap:18px;padding:14px 22px;border-radius:14px;
+  background:var(--card2);border:1px solid var(--line);border-inline-start:8px solid #7dd3fc}
+.co-row.base{border-inline-start-color:#7dd3fc}
+.co-row.member{border-inline-start-color:#c084fc}
+.co-row.body{border-inline-start-color:#2dd4bf}
+.co-row.global{border-inline-start-color:#fbbf24}
+.co-row.local{border-inline-start-color:#2dd4bf}
+.co-row.static{border-inline-start-color:#f9a8d4}
+.co-row.temp{border-inline-start-color:#9aa0cf}
+.co-row.heap{border-inline-start-color:#fb7185}
+.co-lab{font-weight:700;color:#fff}
+.co-lab code{font-family:Consolas,monospace;direction:ltr;unicode-bidi:isolate}
+.co-kind{margin-inline-start:auto;color:var(--muted);font-size:.8em}
+.co-n{display:inline-flex;align-items:center;justify-content:center;min-width:1.6em;height:1.6em;border-radius:999px;
+  background:var(--brand);color:#0a0c18;font-weight:700;font-size:.8em}
+.co-x{position:absolute;left:0;right:0;top:0;bottom:0;border-radius:14px;background:rgba(10,12,24,.62);
+  border:2px dashed #fb7185}

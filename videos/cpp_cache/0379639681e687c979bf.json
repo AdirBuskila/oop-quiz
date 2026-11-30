@@ -1,0 +1,6 @@
+{
+ "status": "OK",
+ "out": "from A\nfrom A\nfrom Base\n",
+ "errors": [],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nclass Base {\n     virtual void method() { std::cout << \"from Base\" << std::endl; }\npublic:\n     virtual ~Base() { method(); }\n     void baseMethod() { method(); }\n};\nclass A : public Base {\n     void method() { std::cout << \"from A\" << std::endl; }\npublic:\n     ~A() { method(); }\n};\nint main(void) {\n     Base* base = new A;\n     base->baseMethod();\n     delete base;\n     return 0;\n}"
+}

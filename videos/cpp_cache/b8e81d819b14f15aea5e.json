@@ -1,0 +1,6 @@
+{
+ "status": "OK",
+ "out": "Cat ",
+ "errors": [],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nstruct Pet {\n    void play(int n)    { cout << \"int \"; }\n    void play(string s) { cout << \"string \"; }\n};\nstruct Cat : Pet {\n    void play(int n) { cout << \"Cat \"; }\n};\nint main() {\n    Cat c;\n    c.play(2);\n}"
+}

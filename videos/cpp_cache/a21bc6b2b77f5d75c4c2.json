@@ -1,0 +1,6 @@
+{
+ "status": "OK",
+ "out": "L1 R Both ~Both ~R ~L ",
+ "errors": [],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nstruct Left  { Left(int k) { cout << \"L\" << k << \" \"; }  ~Left()  { cout << \"~L \"; } };\nstruct Right { Right()      { cout << \"R \"; }                ~Right() { cout << \"~R \"; } };\nstruct Both : Left, Right {\n    Both() : Left(1) { cout << \"Both \"; }\n    ~Both() { cout << \"~Both \"; }\n};\nint main() {\n    Both x;\n}"
+}

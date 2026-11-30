@@ -1,0 +1,6 @@
+{
+ "status": "OK",
+ "out": "+1 +4 -4 40 -1 ",
+ "errors": [],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nstruct N {\n    int n;\n    N(int n) : n(n) { cout << \"+\" << n << \" \"; }\n    ~N() { cout << \"-\" << n << \" \"; }\n};\nint main() {\n    N a(1);\n    int s = N(4).n * 10;\n    cout << s << \" \";\n}"
+}

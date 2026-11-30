@@ -1,0 +1,8 @@
+{
+ "status": "CERR",
+ "out": "",
+ "errors": [
+  "12:7: error: no viable overloaded '='"
+ ],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nstruct Meter {\n    int cm;\n    explicit Meter(int c) : cm(c) { cout << \"M\" << c << \" \"; }\n};\nMeter half(const Meter& m) { return Meter(m.cm / 2); }\nint main() {\n    Meter a(150);\n    a = 80;\n    Meter b = half(a);\n    cout << b.cm;\n}"
+}

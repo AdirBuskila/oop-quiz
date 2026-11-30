@@ -1,0 +1,6 @@
+{
+ "status": "OK",
+ "out": "N C take look ",
+ "errors": [],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nstruct D {\n    D()         { cout << \"N \"; }\n    D(const D&) { cout << \"C \"; }\n};\nvoid take(D d)        { cout << \"take \"; }\nvoid look(const D& d) { cout << \"look \"; }\nvoid point(D* p)      { cout << \"point \"; }\nD    give(D& d)       { cout << \"give \"; return d; }\nint main() {\n    D a;\n    take(a);\n    look(a);\n}"
+}
