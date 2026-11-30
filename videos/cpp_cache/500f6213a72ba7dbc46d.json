@@ -1,0 +1,9 @@
+{
+ "status": "CERR",
+ "out": "",
+ "errors": [
+  "9:6: error: call to deleted constructor of 'A'",
+  "10:6: error: call to deleted constructor of 'A'"
+ ],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nclass A { public: A() {} A(const A&) = delete; };\nint main()\n{\n   A a;\n   A b = a;\n   A c(b);\n   a = b;\n   return 0;\n}"
+}

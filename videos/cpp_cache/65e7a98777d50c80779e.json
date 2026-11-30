@@ -1,0 +1,6 @@
+{
+ "status": "OK",
+ "out": "C C A ",
+ "errors": [],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nstruct M { M() {} M(const M&) { cout << \"C \"; } M& operator=(const M&) { cout << \"A \"; return *this; } };\nclass A { M m; };\nint main()\n{\n   A a;\n   A b = a;\n   A c(b);\n   a = b;\n   return 0;\n}"
+}
