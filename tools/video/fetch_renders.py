@@ -4,7 +4,7 @@
 usage:  PYTHONUTF8=1 python tools/video/fetch_renders.py <run id>      (needs the gh CLI, logged in)
 Prints, per video, whether its source hash matches the current scripts (a mismatch = stale, render again).
 """
-import pathlib, shutil, subprocess, sys, tempfile
+import pathlib, shutil, subprocess, sys, tempfile, time
 
 ENGINE = pathlib.Path(__file__).resolve().parent
 ROOT = ENGINE.parents[1]
@@ -16,7 +16,14 @@ def main():
     sys.path.insert(0, str(ENGINE))
     import vid
     with tempfile.TemporaryDirectory() as tmp:
-        subprocess.run(["gh", "run", "download", run, "-D", tmp], cwd=ROOT, check=True)
+        for attempt in range(4):  # artifact downloads sometimes drop mid-way: retry into a clean folder
+            if subprocess.run(["gh", "run", "download", run, "-D", tmp], cwd=ROOT).returncode == 0:
+                break
+            shutil.rmtree(tmp, ignore_errors=True)
+            pathlib.Path(tmp).mkdir()
+            time.sleep(10)
+        else:
+            sys.exit(f"gh run download {run} failed 4 times")
         for art in sorted(pathlib.Path(tmp).iterdir()):
             vid_id = art.name.removeprefix("video-")
             dst = OUT / vid_id
