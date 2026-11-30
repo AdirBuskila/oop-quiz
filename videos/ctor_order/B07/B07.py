@@ -85,11 +85,11 @@ LBI, LGB, LMAIN3 = ln3("B(int):A()"), ln3("B b(3);"), ln3("void main()")
 # ---------------------------------------------------------------- stage pieces
 c1 = cx.code("e1", EX1, tags={LY: ("סדר: X, ny, Xy", "none"), LOBJ: "ctor", LCALL1: ("X::f", "none")}, size=21)
 o1 = cx.outstrip("p1", TOK1)
-c2 = cx.code("e2", EX2, tags={LG2: ("F ואז C", "none")}, size=30)
+c2 = cx.code("e2", EX2, tags={LG2: ("F ואז C", "none")}, size=26)
 o2b = cx.outstrip("p2b", CT2, label="בנייה")
 o2d = cx.outstrip("p2d", DT2, label="הריסה")
 c3 = cx.code("e3", EX3, tags={LBI: ("A() מפורש", "ctor"), LGB: ("גלובלי", "ctor"), LMAIN3: ("int main", "none")}, size=23)
-o3 = cx.outstrip("p3", TOK3)
+o3 = cx.outstrip("p3", TOK3[:3]) + cx.outstrip("p3d", TOK3[3:], label="הריסה")
 OPT1 = [(o["id"], co.md(o["value"])) for o in Q1["options"]]
 OPT2 = [(o["id"], co.md(o["value"])) for o in Q2["options"]]
 OPT3 = [(o["id"], co.md(o["value"])) for o in Q3["options"]]
@@ -114,7 +114,7 @@ title = Scene("title", "", [
 
 exam1 = Scene("exam1", "שאלה ראשונה", [
     P("שאלה ראשונה: מה מדפיסה התכנית?", do=show("e1")),
-    P("<code>Y</code> יורשת מ-<code>X</code>, ויש לה שני שדות: <code>ny</code>, מספר, ואחריו <code>Xy</code>, אובייקט מסוג <code>X</code>.",
+    P("<code>Y</code> יורשת מ-<code>X</code>. השדות: <code>ny</code>, מספר, ואחריו <code>Xy</code>, אובייקט <code>X</code>.",
       say=f"{L['y']} יורשת מ{L['x']}, ויש לה שני שדות: {NY}, מספר, ואחריו {XY}, אובייקט מהמחלקה {L['x']}.",
       do=show(f"e1-hl{LNY}", f"e1-hl{LXY}")),
     P("ברשימת האתחול <code>ny</code> כתוב לפני <code>X</code>. אבל אנחנו כבר יודעים: הסדר לא נקבע שם.",
@@ -135,8 +135,8 @@ exam1 = Scene("exam1", "שאלה ראשונה", [
     P(f"הפלט: {NUMS1}. זו התשובה הנכונה.", do=show(f"q1-ok-{K1}")),
     P("התשובות שמתחילות באפס בונות את השדה לפני האב, כמו ברשימת האתחול. והתכנית מתקמפלת.",
       do=show(*[f"q1-x-{o}" for o, _ in OPT1 if o != K1]), hold=0.5),
-], stage=f'<div class="cx-stack">{c1}</div>',
-   panel=stem(Q1, "מה מדפיסה התכנית הבאה?") + st.options("q1", OPT1) + o1)
+], stage=f'<div class="cx-stack">{c1}{o1}</div>',
+   panel=stem(Q1, "מה מדפיסה התכנית הבאה?") + st.options("q1", OPT1))
 
 exam2 = Scene("exam2", "שאלה שנייה", [
     P("שאלה שנייה: באיזה סדר ייקראו ההורסים? כאן בכלל אין גוף למחלקות, רק עץ ירושה.", do=show("e2")),
@@ -146,11 +146,11 @@ exam2 = Scene("exam2", "שאלה שנייה", [
     P("כדי לבנות את <code>F</code> צריך קודם את כל השרשרת שלו: <code>D</code>, <code>E</code>, ואז <code>F</code>.",
       say=f"כדי לבנות את {L['f']} צריך קודם את כל השרשרת שלו: {L['d']}, {L['e']}, ואז {L['f']}.",
       do=show(f"e2-hl{LF2}", f"e2-hl{LE2}", "p2b", "p2b-o0", "p2b-o1", "p2b-o2")),
-    P("אחר כך <code>C</code>, שיורשת מ-<code>B</code> ואחריו מ-<code>A</code>: <code>B</code>, <code>A</code>, ואז <code>C</code>.",
+    P("אחר כך <code>C</code>, שיורשת מ-<code>B</code> ואחריו מ-<code>A</code>: <code>B A C</code>.",
       say=f"אחר כך {L['c']}, שיורשת מ{L['b']} ואחריו מ{L['a']}: {L['b']}, {L['a']}, ואז {L['c']}.",
       do=hide(f"e2-hl{LF2}", f"e2-hl{LE2}") + show(f"e2-hl{LC2}", "p2b-o3", "p2b-o4", "p2b-o5")),
     P("ובסוף <code>G</code> עצמה.", say=f"ובסוף {L['g']} עצמה.", do=show("p2b-o6")),
-    P("ההריסה היא הרשימה הזאת מהסוף: <code>G</code>, <code>C</code>, <code>A</code>, <code>B</code>, <code>F</code>, <code>E</code>, <code>D</code>.",
+    P("ההריסה היא הרשימה הזאת מהסוף: <code>G C A B F E D</code>.",
       say=f"ההריסה היא הרשימה הזאת מהסוף: {', '.join(LE(c) for c in DT2)}.",
       do=hide(f"e2-hl{LC2}", f"e2-hl{LG2}") + show("p2d", *[f"p2d-o{k}" for k in range(7)])),
     P("זו התשובה הנכונה.", do=show(f"q2-ok-{K2}")),
@@ -175,15 +175,15 @@ exam3 = Scene("exam3", "שאלה שלישית", [
       say=f"בפונקציה הראשית נבנה {L['a']} של שלוש, בבנאי שמקבל מספר: {L['a']} אִינְט.",
       do=hide(f"e3-hl{LGB}", f"e3-hl{LBI}") + show(f"e3-hl{LMAIN3}", "p3-o2")),
     P("הפונקציה הראשית מסתיימת, והמקומי נהרס: <code>destroy A</code>.",
-      say=f"הפונקציה הראשית מסתיימת, והמקומי נהרס: דִּיסְטְרוֹי {L['a']}.", do=show("p3-o3")),
+      say=f"הפונקציה הראשית מסתיימת, והמקומי נהרס: דִּיסְטְרוֹי {L['a']}.", do=show("p3d", "p3d-o0")),
     P("ורק אחריה נהרס הגלובלי, מהנגזרת אל האב: <code>destroy B</code>, ואז <code>destroy A</code>.",
       say=f"ורק אחריה נהרס הגלובלי, מהנגזרת אל האב: דִּיסְטְרוֹי {L['b']}, ואז דִּיסְטְרוֹי {L['a']}.",
-      do=hide(f"e3-hl{LMAIN3}") + show("p3-o4", "p3-o5")),
+      do=hide(f"e3-hl{LMAIN3}") + show("p3d-o1", "p3d-o2")),
     P("זו התשובה הנכונה.", do=show(f"q3-ok-{K3}")),
     P("שאר התשובות שוכחות שהגלובלי נבנה ראשון, או בונות את האב עם שלוש. אבל הבנאי בחר במפורש בבנאי הריק.",
       do=show(*[f"q3-x-{o}" for o, _ in OPT3 if o != K3]), hold=0.5),
-], stage=f'<div class="cx-stack">{c3}</div>',
-   panel=stem(Q3, "מה יודפס עבור הקוד?") + st.options("q3", OPT3) + o3)
+], stage=f'<div class="cx-stack">{c3}{o3}</div>',
+   panel=stem(Q3, "מה יודפס עבור הקוד?") + st.options("q3", OPT3))
 
 recap = Scene("recap", "סיכום", [
     P("לסיכום השיטה: רושמים את כל מה שנבנה, לפי הזמן. גלובליים לפני הפונקציה הראשית.", do=show("r-1")),

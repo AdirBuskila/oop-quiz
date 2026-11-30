@@ -138,7 +138,7 @@ ex1 = Scene("ex1", "הורס וירטואלי בשרשרת", [
          + st.card("a2-c", "ex", "נבחר ההורס של הסוג האמיתי, והשרשרת ממשיכה"))
 
 ex2 = Scene("ex2", "וירטואלי בתוך בנאי", [
-    P("עכשיו קריאה וירטואלית בתוך בנאי. הבנאי של <code>Item</code> שומר בשדה <code>price</code> את מה ש-<code>cost</code> מחזירה.",
+    P("קריאה וירטואלית בתוך בנאי: הבנאי של <code>Item</code> שומר ב-<code>price</code> את מה ש-<code>cost</code> מחזירה.",
       say=f"עכשיו קריאה וירטואלית בתוך בנאי. הבנאי של {IT} שומר בשדה פְּרַייס את מה ש{CO} מחזירה.",
       do=show("b", "bo", "b-hl3")),
     P("<code>Gem</code> דורסת את <code>cost</code> ומחזירה מאה.",
@@ -159,7 +159,7 @@ ex2 = Scene("ex2", "וירטואלי בתוך בנאי", [
 
 exam = Scene("exam", "שאלה ממבחן", [
     P("שאלה ממבחן: מה מדפיסה התכנית?", do=show("e")),
-    P("<code>method</code> וירטואלית. היא נקראת משלושה מקומות: מ-<code>baseMethod</code>, מההורס של <code>A</code>, ומההורס של <code>Base</code>.",
+    P("<code>method</code> וירטואלית, ונקראת מ-<code>baseMethod</code>, מההורס של <code>A</code> ומההורס של <code>Base</code>.",
       say=f"{ME} וירטואלית. היא נקראת משלושה מקומות: מ{BM}, מההורס של {L['a']}, ומההורס של {BA}.",
       do=show(f"e-hl{LDB}", f"e-hl{LDA}", f"e-hl{LBM}")),
     P("והמצביע <code>base</code> מצביע על אובייקט <code>A</code>.",
@@ -178,9 +178,9 @@ exam = Scene("exam", "שאלה ממבחן", [
     P("פעמיים מהנגזרת, ופעם אחת מהאב. זו התשובה הנכונה.", do=hide(f"e-hl{LBM}", f"e-hl{LBASEM}") + show(f"q-ok-{KEY}")),
     P("המלכודת: לשכוח שבתוך ההורס של האב, האובייקט כבר לא נגזרת.",
       do=show(*[f"q-x-{o}" for o, _ in OPTS if o != KEY]), hold=0.5),
-], stage=f'<div class="cx-stack">{code_ex}</div>',
+], stage=f'<div class="cx-stack">{code_ex}{out_ex}</div>',
    panel=f'<div class="qstem"><span class="qid">{Q["id"]}</span>מה מדפיסה התכנית הבאה?</div>'
-         + st.options("q", OPTS) + out_ex)
+         + st.options("q", OPTS))
 
 recap = Scene("recap", "סיכום", [
     P("לסיכום: מחיקה דרך מצביע לאב הורסת את כל האובייקט רק כשההורס של האב וירטואלי.", do=show("r-1")),

@@ -86,7 +86,7 @@ code1 = cx.code("a", SRC1, tags={5: ("שדה 1", "none"), 6: ("שדה 2", "none"
 out1 = cx.outstrip("ao", OUT1)
 code2 = cx.code("b", SRC2, tags={8: ("בוחר L(int)", "ctor")}, size=27)
 out2 = cx.outstrip("bo", OUT2)
-code_ex = cx.code("e", EX, tags={LG: ("גלובלי", "ctor"), LA: "ctor", LC: "ctor", LEND: "dtor"}, size=22)
+code_ex = cx.code("e", EX, tags={LG: ("גלובלי", "ctor"), LA: "ctor", LC: "ctor", LEND: "dtor"}, size=18)
 out_ex = cx.outstrip("eo", TOKS)
 
 S, R, K, D = L["s"], L["r"], L["k"], L["d"]
@@ -181,9 +181,9 @@ exam = Scene("exam", "שאלה ממבחן", [
       say=f"המלכודת: מי שהורס את {L['b']} יחד עם המקומיים, או בונה את השדה אחרי הגוף, מגיע לתשובה אחרת.",
       do=show(*[f"q-x-{o}" for o, _ in OPTS if o not in (KEY, NOCOMP)])),
     P("והתכנית מתקמפלת: לכל המחלקות יש בנאי ריק.", do=show(f"q-x-{NOCOMP}"), hold=0.5),
-], stage=f'<div class="cx-stack">{code_ex}</div>',
+], stage=f'<div class="cx-stack">{code_ex}{out_ex}</div>',
    panel=f'<div class="qstem"><span class="qid">{Q["id"]}</span>מה יודפס?</div>'
-         + st.options("q", OPTS) + out_ex
+         + st.options("q", OPTS)
          + st.card("e1-c", "ex", "גלובלי: נבנה לפני הפונקציה הראשית, נהרס אחריה"))
 
 recap = Scene("recap", "סיכום", [

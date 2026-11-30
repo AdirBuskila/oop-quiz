@@ -71,9 +71,9 @@ assert cx.run(EX.replace("    D() {", "    D() : B2(), B1() {")) == EXOUT
 # ---------------------------------------------------------------- stage pieces
 code1 = cx.code("a", SRC1, tags={6: ("1", "none"), 7: ("2", "none"), 8: ("3", "none")}, size=28)
 out1 = cx.outstrip("ao", OUT1)
-code2 = cx.code("b", SRC2, tags={3: ("Right ואז Left", "ctor"), 8: "ctor"}, size=24)
+code2 = cx.code("b", SRC2, tags={3: ("Right ואז Left", "ctor"), 8: "ctor"}, size=21)
 out2 = cx.outstrip("bo", OUT2)
-code_ex = cx.code("e", EX, tags={LD: ("B1 ואז B2", "ctor"), LMAIN: "ctor", LEND: "dtor"}, size=22)
+code_ex = cx.code("e", EX, tags={LD: ("B1 ואז B2", "ctor"), LMAIN: "ctor", LEND: "dtor"}, size=17)
 out_ex = cx.outstrip("eo", EXOUT.split())
 
 RT, LF, BOTH = "רַייט", "לֶפְט", "בּוֹת'"
@@ -157,9 +157,9 @@ exam = Scene("exam", "שאלה ממבחן", [
     P("ואילו הוספנו לבנאי רשימת אתחול עם <code>B2</code> לפני <code>B1</code>, הפלט היה נשאר אותו פלט.",
       say=f"ואילו הוספנו לבנאי רשימת אתחול עם {B2} לפני {B1}, הפלט היה נשאר אותו פלט.",
       do=hide(f"e-hl{LEND}") + show("e1-c"), hold=0.5),
-], stage=f'<div class="cx-stack">{code_ex}</div>',
+], stage=f'<div class="cx-stack">{code_ex}{out_ex}</div>',
    panel=f'<div class="qstem"><span class="qid">{Q["id"]}</span>מהו הפלט של התכנית הבאה?</div>'
-         + st.options("q", OPTS) + out_ex
+         + st.options("q", OPTS)
          + st.card("e1-c", "ex", "<code>D() : B2(), B1()</code> לא היה משנה את הפלט"))
 
 recap = Scene("recap", "סיכום", [
@@ -167,7 +167,7 @@ recap = Scene("recap", "סיכום", [
     P("שדות נבנים לפי סדר ההצהרה בגוף המחלקה.", do=show("r-2")),
     P("רשימת האתחול בוחרת בנאים וארגומנטים, אבל לא משנה את הסדר.", do=show("r-3")),
     P("וההריסה, כמו תמיד, היא ההפך המדויק של הבנייה. נתראה ברמה הבאה.", do=show("r-4"), hold=0.6),
-], stage=f'<div class="cx-stack">{cx.code("rc", SRC2, size=24)}</div>',
+], stage=f'<div class="cx-stack">{cx.code("rc", SRC2, size=21)}</div>',
    panel=st.card("r-1", "rule", "🔑 אבות: לפי רשימת הירושה")
          + st.card("r-2", "rule", "🔑 שדות: לפי סדר ההצהרה")
          + st.card("r-3", "trap", "⚠️ רשימת האתחול לא קובעת סדר")

@@ -171,9 +171,9 @@ exam = Scene("exam", "שאלה ממבחן", [
       say=f"התשובה הקצרה יותר מאבדת את אחת האחדות: או את ההריסה של {X1}, או את הערך המוחזר.",
       do=show(*[f"q-x-{o}" for o, _ in OPTS if o not in (KEY, NONE)])),
     P("וכיוון שאחת התשובות נכונה, גם האפשרות שאף תשובה אינה נכונה נפסלת.", do=show(f"q-x-{NONE}"), hold=0.5),
-], stage=f'<div class="cx-stack">{code_ex}</div>',
+], stage=f'<div class="cx-stack">{code_ex}{out_ex}</div>',
    panel=f'<div class="qstem"><span class="qid">{Q["id"]}</span>מה מדפיסה התכנית?</div>'
-         + st.options("q", OPTS) + out_ex
+         + st.options("q", OPTS)
          + st.card("e1-c", "rule", "🔑 <code>x1</code> נהרס, הערך שלו שורד"))
 
 recap = Scene("recap", "סיכום", [

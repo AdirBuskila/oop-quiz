@@ -68,10 +68,10 @@ def table(p):
          f'<tr id="{p}-s" class="h"><td>סטטי מקומי</td><td>בפעם הראשונה שמגיעים לשורה</td><td>אחרי הפונקציה הראשית</td></tr>'
          '</tbody></table>')
 code1 = cx.code("a", SRC1, tags={6: ("גלובלי", "ctor"), 8: ("מקומי", "ctor"), 9: ("סטטי", "ctor"),
-                                 15: ("מקומי לבלוק", "ctor")}, size=23)
+                                 15: ("מקומי לבלוק", "ctor")}, size=19)
 out1 = cx.outstrip("ao", OUT1)
 code_ex = cx.code("e", EX, tags={L1: ("סטטי", "none"), L3: ("גלובלי", "none"), L7: ("גלובלי", "none"),
-                                 L4: ("סטטי", "none")}, size=22)
+                                 L4: ("סטטי", "none")}, size=20)
 out_ex = cx.outstrip("eo", DIG)
 
 PL, MI = "פלוס", "מינוס"
@@ -126,13 +126,14 @@ ex1 = Scene("ex1", "ציר הזמן", [
     P("עכשיו נהרסים הסטטי והגלובלי. הסטטי נבנה אחרון, ולכן נהרס ראשון: <code>-st</code>, ואז <code>-g</code>.",
       say=f"עכשיו נהרסים הסטטי והגלובלי. הסטטי נבנה אחרון, ולכן נהרס ראשון: {MI} {ST}, ואז {MI} {G}.",
       do=hide("a-hl18") + show("ao-o10", "ao-o11", "a1-c"), hold=0.4),
-], stage=f'<div class="cx-stack">{code1}{out1}</div>',
-   panel=st.card("a1-c", "rule", "🔑 סטטי מקומי: נבנה פעם אחת, נהרס אחרי הפונקציה הראשית"))
+], stage=f'<div class="cx-stack">{code1}{out1}'
+         + st.card("a1-c", "rule", "🔑 סטטי מקומי: נבנה פעם אחת, נהרס אחרי הפונקציה הראשית") + '</div>',
+   layout="full")
 
 exam = Scene("exam", "שאלה ממבחן", [
     P("שאלה ממבחן: מה מדפיסה התכנית?", do=show("e")),
     P("שימו לב: הבנאי לא מדפיס כלום. רק ההורס מדפיס את המספר. אבל כדי לדעת את סדר ההריסה, צריך את סדר הבנייה.",
-      do=show("e1-c")),
+      ),
     P("לפני הפונקציה הראשית נבנים הגלובליים, לפי הסדר בקובץ: <code>a3</code>, ואחריו <code>a7</code>.",
       say=f"לפני הפונקציה הראשית נבנים הגלובליים, לפי הסדר בקובץ: {L['a']} שלוש, ואחריו {L['a']} שבע.",
       do=show(f"e-hl{L3}", f"e-hl{L7}", f"e-t{L3}", f"e-t{L7}")),
@@ -155,7 +156,6 @@ exam = Scene("exam", "שאלה ממבחן", [
 ], stage=f'<div class="cx-stack">{code_ex}</div>',
    panel=f'<div class="qstem"><span class="qid">{Q["id"]}</span>מה מדפיסה התכנית הבאה?</div>'
          + st.options("q", OPTS) + out_ex
-         + st.card("e1-c", "trap", "⚠️ רק ההורס מדפיס")
          + st.card("e2-c", "ex", "נבנו: 3, 7, 4, 1. נהרסים: 1, 4, 7, 3"))
 
 recap = Scene("recap", "סיכום", [
