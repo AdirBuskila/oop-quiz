@@ -52,7 +52,7 @@ function setMode(mode) {
   r.dispatchEvent(new window.Event("change", { bubbles: true }));
 }
 
-assert(scripts.join() === "questions.js,learn.js,courses.js,navurl.js,app.js,feedback.js,course-ui.js", `scripts loaded: ${scripts.join(", ")}`);
+assert(scripts.join() === "questions.js,learn.js,courses.js,navurl.js,app.js,feedback.js,videos.js,video-ui.js,course-ui.js", `scripts loaded: ${scripts.join(", ")}`);
 const D = window.CC_QUIZ;
 assert(D && Array.isArray(D.questions), "window.CC_QUIZ defined");
 const QS = D.questions;
@@ -406,6 +406,51 @@ assert(missing.length === 0, `all ${refs.length} image refs exist${missing.lengt
     doc.body.appendChild(holder);
     if (fimg) { fimg.click(); assert(visible($("#lightbox")), "clicking an inline figure opens the lightbox"); $("#lightboxClose").click(); }
     holder.remove();
+  }
+}
+
+// ---------------- video course ("🎬 קורס וידאו": videos.js from tools/video/build_manifest.py + video-ui.js) ----------------
+console.log("video course");
+{
+  const w = window, VC = w.VIDEO_COURSE, all = (w.VIDEO_UI && w.VIDEO_UI.all) || [];
+  const VKEY = `${CFG.storePrefix}_video_v1`;
+  if (!all.length) {
+    assert($$(".vid-entry").every(el => el.style.display === "none"), "no videos: the video entries are hidden");
+  } else {
+    const lv = c => (((w.COURSES || {})[c] || {}).levels || []);
+    assert(VC.courses.every(c => c.videos.every(v => lv(c.id).some(L => L.id === v.level))), `every one of ${all.length} videos maps to a guided level of its course`);
+    $("#vidEntry").click();
+    assert(visible($("#screen-video")) && visible($("#vidListView")), "header entry opens the video list");
+    assert($$("#vidCourses .vid-row").length === all.length, `video list shows ${all.length} videos`);
+    // unpublished videos (no youtube id) are in videos.js but never shown in the app
+    const unpub = VC.courses.flatMap(c => c.videos).filter(v => !v.youtube);
+    const rawN = VC.courses.reduce((n, c) => n + c.videos.length, 0);
+    if (unpub.length) {
+      assert(all.length === rawN - unpub.length && all.every(v => v.youtube), `unpublished videos hidden: ${all.length} shown of ${rawN}`);
+      assert(!$(`.vid-row[data-vid="${unpub[0].id}"]`) && !$(`.vid-open[data-vid="${unpub[0].id}"]`), `${unpub[0].id}: unpublished video has no row`);
+    }
+    const yt = all[0];
+    w.VIDEO_UI.openVideo(yt.id);
+    const ifr = $("#vidFrame iframe");
+    assert(!!ifr && ifr.getAttribute("src").startsWith(`https://www.youtube-nocookie.com/embed/${yt.youtube}`), `${yt.id}: youtube id -> youtube-nocookie embed`);
+    const first = all[0];
+    w.VIDEO_UI.openVideo(first.id);
+    assert($("#vidPrev").disabled && !$("#vidNext").disabled, "first video: prev disabled, next enabled");
+    $("#vidNext").click();
+    assert($("#vidHead").textContent.includes(all[1].id), "next -> second video");
+    $("#vidWatchBtn").click();
+    const st = JSON.parse(w.localStorage.getItem(VKEY) || "{}");
+    assert(st.watched && st.watched[all[1].id], `watched mark saved in ${VKEY}`);
+    $("#vidLevel").click();
+    assert(visible($("#screen-course")) && visible($("#crsLessonView")), `${all[1].id} -> practice opens its guided lesson`);
+    const lb = $$("#crsLesson .vid-open").map(b => b.dataset.vid);
+    assert(lb.includes(all[1].id), `lesson shows its video button (${lb.join()})`);
+    $(`#crsLesson .vid-open[data-vid="${all[1].id}"]`).click();
+    assert(visible($("#vidPlayView")) && $("#vidBack").textContent.includes("לשיעור"), "lesson button opens the player");
+    $("#vidBack").click();
+    assert(visible($("#crsLessonView")), "back from the player returns to the lesson");
+    w.VIDEO_UI.openVideo(first.id); $("#brandHome").click();
+    assert(!visible($("#screen-video")) && visible($("#screen-start")), "brand click from the player goes home");
   }
 }
 
