@@ -1,0 +1,8 @@
+{
+ "status": "CERR",
+ "out": "",
+ "errors": [
+  "16:15: error: invalid operands to binary expression ('istream' (aka 'basic_istream<char, char_traits<char>>') and 'const int')"
+ ],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n#include <sstream>\nclass Frac {\n    int n, d;\npublic:\n    Frac() : n(0), d(1) {}\n    Frac(int a, int b) : n(a), d(b) {}\n    friend istream& operator>>(istream& is, const Frac& f);\n    friend ostream& operator<<(ostream& os, const Frac& f);\n};\nistream& operator>>(istream& is, const Frac& f) {\n    char slash;\n    return is >> f.n >> slash >> f.d;\n}\nostream& operator<<(ostream& os, const Frac& f) {\n    return os << f.n << \"/\" << f.d;\n}\nint main() {\n    istringstream in(\"5/8\");\n    Frac f;\n    in >> f;\n    cout << f;\n}"
+}

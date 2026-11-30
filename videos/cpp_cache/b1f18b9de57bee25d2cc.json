@@ -1,0 +1,8 @@
+{
+ "status": "CERR",
+ "out": "",
+ "errors": [
+  "9:5: error: no matching function for call to 'operator>>'"
+ ],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nstruct A { int v; };\nostream& operator<<(ostream& os, const A& a) { return os << \"A\" << a.v << \" \"; }\nistream& operator>>(istream& is, A& a) { return is >> a.v; }\nvoid g(A& a1) {\n    operator>>(a1, cin);\n}\nint main() {}"
+}

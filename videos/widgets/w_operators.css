@@ -1,0 +1,9 @@
+/* operators course widgets (w_operators.py). Every class is prefixed opx- */
+.opx-c{font-family:Consolas,monospace;direction:ltr;unicode-bidi:isolate;white-space:pre}
+.opx-tab{border-collapse:separate;border-spacing:0;font-size:32px;background:var(--card2);border:1px solid var(--line);
+  border-radius:14px;overflow:hidden;direction:rtl}
+.opx-tab th,.opx-tab td{position:relative;padding:10px 26px;text-align:center;border-bottom:1px solid var(--line)}
+.opx-tab thead th{color:var(--muted);font-weight:600;font-family:"Segoe UI",sans-serif}
+.opx-tab tbody tr:last-child>*{border-bottom:none}
+.opx-tab td>span,.opx-tab td>.opx-c{position:relative}
+.opx-note{font-family:"Segoe UI",sans-serif;font-size:.85em;color:var(--muted)}

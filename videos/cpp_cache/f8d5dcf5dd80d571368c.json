@@ -1,0 +1,6 @@
+{
+ "status": "OK",
+ "out": "A1 ",
+ "errors": [],
+ "src": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nstruct A { int v; };\nostream& operator<<(ostream& os, const A& a) { return os << \"A\" << a.v << \" \"; }\nistream& operator>>(istream& is, A& a) { return is >> a.v; }\nint main() {\n    A a1{1}, a2{2};\n    operator<<(cout, a1);\n}"
+}
