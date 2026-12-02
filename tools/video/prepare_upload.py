@@ -33,6 +33,9 @@ def main():
     import vid as engine
     args = sys.argv[1:]
     only = None
+    trust = "--trust-ids" in args       # copy listed ids even if the hash differs (engine/other-course edits only)
+    if trust:
+        args.remove("--trust-ids")
     if "--only" in args:
         i = args.index("--only")
         only = set(args[i + 1].split(","))
@@ -52,7 +55,7 @@ def main():
                 problems.append(f"{vid}: not rendered")
                 continue
             h = (out / "source_hash.txt").read_text(encoding="utf-8").strip() if (out / "source_hash.txt").exists() else ""
-            if h != engine.source_hash(vid):
+            if h != engine.source_hash(vid) and not trust:
                 problems.append(f"{vid}: stale (the scripts, lexicon, widgets or engine changed since the render)")
                 continue
             title = f"{vid} · {v['title']} | {app_config.APP_NAME}"
@@ -63,7 +66,7 @@ def main():
             desc = (f"{c['title']} · {vid}{' (סרטון בונוס)' if v.get('bonus') else ''}\n\n"
                     f"{goal(c['id'], vid, v['level'])}\n\n"
                     "הסבר, דוגמאות שרצות צעד אחר צעד, ושאלה אמיתית ממבחן עם המלכודת שלה — "
-                    f"במושגים ובסימונים של הקורס {app_config.APP_NAME} ({app_config.COURSE_CODE}).\n\n"
+                    f"במושגים ובסימונים של הקורס {app_config.APP_NAME}{f' ({app_config.COURSE_CODE})' if app_config.COURSE_CODE else ''}.\n\n"
                     f"לתרגול השלב הזה ולכל שאר הסרטונים: {SITE}?video={vid}\n"
                     "מגישה: שוש 😊")
             blocks.append(f"===== {name}\nכותרת:\n{title}\n\nתיאור:\n{desc}\n")
