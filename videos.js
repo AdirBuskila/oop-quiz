@@ -172,7 +172,8 @@ window.VIDEO_COURSE = {
      "id": "O01",
      "level": "C01",
      "title": "אופרטור כפונקציה חברה",
-     "minutes": 5
+     "minutes": 5,
+     "youtube": "uOAUUCs8R2w"
     },
     {
      "id": "O02",
@@ -183,7 +184,8 @@ window.VIDEO_COURSE = {
     {
      "id": "O03",
      "level": "C03",
-     "title": "הדפסה וקלט בזרמים"
+     "title": "הדפסה וקלט בזרמים",
+     "minutes": 5
     },
     {
      "id": "O04",
@@ -206,7 +208,8 @@ window.VIDEO_COURSE = {
     {
      "id": "O07",
      "level": "C07",
-     "title": "מבחן גמר: אופרטורים והמרות"
+     "title": "מבחן גמר: אופרטורים והמרות",
+     "minutes": 5
     }
    ]
   }
