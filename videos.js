@@ -11,43 +11,50 @@ window.VIDEO_COURSE = {
      "id": "K01",
      "level": "C01",
      "title": "בנאי העתקה או השמה?",
-     "minutes": 5
+     "minutes": 5,
+     "youtube": "zl9WdpHznRw"
     },
     {
      "id": "K02",
      "level": "C02",
      "title": "העברה והחזרה לפי ערך",
-     "minutes": 5
+     "minutes": 5,
+     "youtube": "ExwkCBZsrT4"
     },
     {
      "id": "K03",
      "level": "C03",
      "title": "החתימות הנכונות",
-     "minutes": 4
+     "minutes": 4,
+     "youtube": "LqOy4MRks6Y"
     },
     {
      "id": "K04",
      "level": "C04",
      "title": "העתקה רדודה ומצביעים",
-     "minutes": 4
+     "minutes": 4,
+     "youtube": "uBpRpiCx7ro"
     },
     {
      "id": "K05",
      "level": "C05",
      "title": "העתקה עמוקה וחוק השלושה",
-     "minutes": 4
+     "minutes": 4,
+     "youtube": "X6uHu9XUQDA"
     },
     {
      "id": "K06",
      "level": "C06",
      "title": "העתקה בירושה ובהכלה",
-     "minutes": 4
+     "minutes": 4,
+     "youtube": "pJEThOTWBos"
     },
     {
      "id": "K07",
      "level": "C07",
      "title": "מבחן גמר: בנאי העתקה והשמה",
-     "minutes": 4
+     "minutes": 4,
+     "youtube": "OUof1q9Jq7U"
     }
    ]
   },
@@ -179,37 +186,43 @@ window.VIDEO_COURSE = {
      "id": "O02",
      "level": "C02",
      "title": "פונקציה חיצונית ו-friend",
-     "minutes": 5
+     "minutes": 5,
+     "youtube": "mMNsPYRn5t4"
     },
     {
      "id": "O03",
      "level": "C03",
      "title": "הדפסה וקלט בזרמים",
-     "minutes": 5
+     "minutes": 5,
+     "youtube": "3knSF18cYNs"
     },
     {
      "id": "O04",
      "level": "C04",
      "title": "++ לפני ואחרי",
-     "minutes": 4
+     "minutes": 4,
+     "youtube": "qG_pf00r5Z0"
     },
     {
      "id": "O05",
      "level": "C05",
      "title": "בנאי המרה ו-explicit",
-     "minutes": 3
+     "minutes": 3,
+     "youtube": "tAOh4J_Ngos"
     },
     {
      "id": "O06",
      "level": "C06",
      "title": "אופרטורי המרה",
-     "minutes": 4
+     "minutes": 4,
+     "youtube": "R7jjbED8YCY"
     },
     {
      "id": "O07",
      "level": "C07",
      "title": "מבחן גמר: אופרטורים והמרות",
-     "minutes": 5
+     "minutes": 5,
+     "youtube": "gzRI3QiayRk"
     }
    ]
   }
